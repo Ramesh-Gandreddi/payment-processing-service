@@ -11,7 +11,7 @@ INSERT INTO payments.Payment_Type
 VALUES(1, 'SALE', 1, '2025-10-10 21:30:42.05');
 
 
-INSERT INTO payments.Provider
+INSERT INTO payments.Provider -- if we have multiple providers, we can add them here eg- PAYPAL,STRIPE
 (id, providerName, status, creationDate)
 VALUES(1, 'PAYPAL', 1, '2025-10-10 21:31:28.08');
 

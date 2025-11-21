@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.hulkhiretech.payments.pojo.CreatePaymentRequest;
 import com.hulkhiretech.payments.pojo.InitiatePaymentRequest;
+import com.hulkhiretech.payments.pojo.PaymentResponse;
 import com.hulkhiretech.payments.service.interfaces.PaymentService;
 
 import lombok.RequiredArgsConstructor;
@@ -22,10 +23,10 @@ public class PaymentController {
 	private final PaymentService paymentService;
 	
 	@PostMapping
-	public String createPayment(@RequestBody CreatePaymentRequest createPaymentRequest) {
+	public PaymentResponse createPayment(@RequestBody CreatePaymentRequest createPaymentRequest) {
 		log.info("Creating payment...|| Request: {}", createPaymentRequest);
 		
-		String response = paymentService.createPayment(createPaymentRequest);
+		PaymentResponse response = paymentService.createPayment(createPaymentRequest);
 		log.info("Payment Creation Response from Service: {}", response);
 		
 		return response;

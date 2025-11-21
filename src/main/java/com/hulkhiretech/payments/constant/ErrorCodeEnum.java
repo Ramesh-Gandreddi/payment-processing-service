@@ -7,7 +7,8 @@ public enum ErrorCodeEnum {
 	
 	GENERIC_ERROR("20000", "Something went wrong. Please try again later."),
 	RESOURCE_NOT_FOUND("20001", "Invalid URl. Please check the URL and try again."),
-	PAYPAL_PROVIDER_SERVICE_UNAVAILABLE("20002", "Paypal-provider  service is currently unavailable. Please try again later.");
+	PAYPAL_PROVIDER_SERVICE_UNAVAILABLE("20002", "Paypal-provider  service is currently unavailable. Please try again later."),
+	NO_STATUS_PROCESSOR_FOUND("20003", "No status processor found");
    
     private final String errorCode;
     private final String errorMessage;

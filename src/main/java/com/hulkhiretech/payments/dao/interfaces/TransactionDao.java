@@ -6,4 +6,9 @@ import com.hulkhiretech.payments.service.entity.TransactionEntity;
 public interface TransactionDao {
 
 	public TransactionEntity createTransaction(TransactionEntity tranction);
+	
+	public TransactionEntity getTransactionByTxnReference(String txnReference);
+	
+	public void updateTransaction(TransactionEntity transaction);
+	
 }

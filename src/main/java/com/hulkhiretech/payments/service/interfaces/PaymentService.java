@@ -8,7 +8,7 @@ public interface PaymentService {
 
 	public PaymentResponse createPayment(CreatePaymentRequest createPaymentRequest);
 	
-	public String initiatePayment(String txnReference, InitiatePaymentRequest initiatePaymentRequest);
+	public PaymentResponse initiatePayment(String txnReference, InitiatePaymentRequest initiatePaymentRequest);
 	
 	public String capturePayment(String txnReference);
 }

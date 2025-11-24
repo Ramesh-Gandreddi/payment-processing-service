@@ -1,20 +1,34 @@
 package com.hulkhiretech.payments.service.impl.statusprocessor;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import com.hulkhiretech.payments.dao.interfaces.TransactionDao;
 import com.hulkhiretech.payments.service.dto.TransactionDto;
+import com.hulkhiretech.payments.service.entity.TransactionEntity;
 import com.hulkhiretech.payments.service.interfaces.TransactionStatusProcessor;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Slf4j
+@RequiredArgsConstructor
 public class PendingStatusProcessor implements TransactionStatusProcessor {
 
+	private final TransactionDao transactionDao;
+	private final ModelMapper modelMapper;
+	
 	@Override
 	public TransactionDto processStatus(TransactionDto txnDto) {
 		log.info("Processing 'PENDING' status for txnDto: {}", txnDto);
-		// TODO Auto-generated method stub
+		
+		// covert DTO to Entity
+		TransactionEntity txnEntity = modelMapper.map(
+				txnDto, TransactionEntity.class);
+		
+		transactionDao.updateTransaction(txnEntity);
+		log.info("Updated TransactionEntity in DB for 'PENDING': {}", txnDto);
 		
 		return txnDto;
 	}

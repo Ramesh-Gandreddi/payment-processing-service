@@ -51,7 +51,10 @@ public class HttpServiceEngine {
 			
 			// return ResponseEntity with error deatails
 			String errorResponse = e.getResponseBodyAsString();
-			return ResponseEntity.status(e.getStatusCode())
+			log.error("Error response body: {}", errorResponse);
+			
+			return ResponseEntity
+					.status(e.getStatusCode())
 					.body(errorResponse);
 			
 		} catch (Exception e) { // No Response Case

@@ -33,12 +33,12 @@ public class PaymentController {
 	}
 	
 	@PostMapping("{txnReference}/initiate")
-	public String initiatePayment(@PathVariable String txnReference,
+	public PaymentResponse initiatePayment(@PathVariable String txnReference,
 			@RequestBody InitiatePaymentRequest initiatePaymentRequest) {
 		log.info("Initiating payment.. txnReference: {}| initiatePaymentRequest: {}",
 				txnReference, initiatePaymentRequest);
 		
-		String response = paymentService.initiatePayment(txnReference, initiatePaymentRequest);
+		PaymentResponse response = paymentService.initiatePayment(txnReference, initiatePaymentRequest);
 		log.info("Payment initiation Response from Service: {}", response);
 		
 		return response;
